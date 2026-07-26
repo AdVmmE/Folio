@@ -1,8 +1,8 @@
-# Folio — Resume Builder
+# CVxm — Resume Builder
 
-Folio is a resume builder I wanted to feel more like a focused design studio than another generic dashboard. You edit your information on one side, watch the finished resume update on the other, and export it when everything feels right.
+CVxm is a resume builder I wanted to feel more like a focused design studio than another generic dashboard. You edit your information on one side, watch the finished resume update on the other, and export it when everything feels right.
 
-![Folio resume builder interface](public/folio-preview.png)
+![CVxm resume builder interface](public/cvxm-preview.png)
 
 ## What it can do
 
@@ -131,4 +131,4 @@ If you extend the project, keep the experience simple: editing should feel immed
 - PDF export uses the browser’s print dialog
 - There is no authentication or cloud synchronization yet
 
-Those choices keep Folio private, fast, and easy to deploy yourself.
+Those choices keep CVxm private, fast, and easy to deploy yourself.
