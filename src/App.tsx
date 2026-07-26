@@ -59,7 +59,7 @@ function Field({ label, value, onChange, wide, type = "text" }: { label: string;
 
 export default function Home() {
   const [data, setData] = useState<ResumeData>(() => {
-    const stored = localStorage.getItem("folio-resume");
+    const stored = localStorage.getItem("cvxm-resume") ?? localStorage.getItem("folio-resume");
     if (!stored) return initialData;
     try {
       const parsed = JSON.parse(stored) as Partial<ResumeData>;
@@ -98,7 +98,7 @@ export default function Home() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      localStorage.setItem("folio-resume", JSON.stringify(data));
+      localStorage.setItem("cvxm-resume", JSON.stringify(data));
       setSaved(true);
     }, 700);
     return () => clearTimeout(timer);
@@ -192,7 +192,7 @@ export default function Home() {
   return (
     <main className={dark ? "app dark" : "app"} style={{ "--accent": accent } as React.CSSProperties}>
       <header className="topbar">
-        <div className="brand"><div className="brandmark"><FileText size={18}/></div><span>Folio</span></div>
+        <div className="brand"><div className="brandmark"><FileText size={18}/></div><span>CVxm</span></div>
         <div className="doc-title"><button aria-label="Back to personal information" onClick={() => setActive("personal")}><ArrowLeft size={17}/></button><span>{data.name} — Resume</span><span className="saved"><Check size={12}/>{saved ? "Saved" : "Saving"}</span></div>
         <div className="header-actions">
           <button className="icon-btn" onClick={undo} aria-label="Undo" disabled={!past.length}><Undo2 size={17}/></button>
