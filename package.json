@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "seo:generate": "node scripts/generate-seo.mjs",
+    "seo:check": "node scripts/validate-seo.mjs",
+    "prebuild": "npm run seo:generate",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint ."

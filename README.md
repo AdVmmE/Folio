@@ -84,6 +84,22 @@ The project is intentionally compact. It is easy to understand today and can be 
 
 No paid service or API key is required.
 
+## SEO deployment URL
+
+CVxm uses `https://cv.advxm.space` as its default production URL. If you deploy to another domain, set the `SITE_URL` environment variable in your hosting provider:
+
+```text
+SITE_URL=https://your-real-domain.com
+```
+
+The production build uses this value for canonical and social URLs, while the prebuild script generates a matching `robots.txt` and `sitemap.xml`. Keeping these URLs consistent prevents search engines from treating deployments as duplicate websites.
+
+You can validate the SEO files and structured data locally with:
+
+```bash
+npm run seo:check
+```
+
 ## Deploying your own copy
 
 First, push the project to a GitHub repository that you own:
