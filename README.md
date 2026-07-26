@@ -1,48 +1,134 @@
-# Folio — AI Resume Builder
+# Folio — Resume Builder
 
-A fully independent React and Vite resume builder. The application is device-local: resume data and preferences are stored in the browser with `localStorage`.
+Folio is a resume builder I wanted to feel more like a focused design studio than another generic dashboard. You edit your information on one side, watch the finished resume update on the other, and export it when everything feels right.
 
-## Run locally
+![Folio resume builder preview](public/og.png)
 
-Requirements: Node.js 20 or newer.
+## What it can do
+
+- Edit your resume with a live, synchronized preview
+- Add work experience, education, skills, projects, certifications, and languages
+- Create your own custom resume sections
+- Upload a profile photo
+- Switch between eight resume templates and multiple accent colors
+- Change between A4 and Letter page sizes
+- Export a print-ready PDF
+- Import and export resume data as JSON
+- Undo and redo edits
+- Use writing helpers for summaries, experience, and skill suggestions
+- Save progress automatically in the browser
+- Work comfortably on desktop, tablet, and mobile
+- Switch between light and dark modes
+
+## A quick note about privacy
+
+Your resume is stored in your browser using `localStorage`. There is no database, account system, analytics service, or hidden cloud connection in this project.
+
+That means your information stays on the device you are using. Export a JSON backup if you plan to clear your browser data or move your resume to another device.
+
+## Getting started
+
+You will need [Node.js](https://nodejs.org/) version 20 or newer.
 
 ```bash
+git clone YOUR_REPOSITORY_URL
+cd cvMaker
 npm install
 npm run dev
 ```
 
-Open the local address shown in the terminal.
+Vite will print a local address in the terminal, usually `http://localhost:5173`.
 
-## Production build
+## Useful commands
 
 ```bash
+# Start the development version
+npm run dev
+
+# Check the code
+npm run lint
+
+# Create the production build
 npm run build
+
+# Preview the production build locally
 npm run preview
 ```
 
-The deployable static site is generated in `dist/`.
+The finished static site is generated inside the `dist` folder.
 
-## Deploy it yourself
+## Project structure
+
+```text
+cvMaker/
+├── public/             Static images and icons
+├── src/
+│   ├── App.tsx         Resume data, editor, preview, and interactions
+│   ├── index.css       Complete visual system and responsive styles
+│   └── main.tsx        Application entry point
+├── index.html          Page metadata and root element
+├── package.json        Scripts and dependencies
+└── vite.config.ts      Vite configuration
+```
+
+The project is intentionally compact. It is easy to understand today and can be split into smaller components, stores, and templates as it grows.
+
+## Built with
+
+- React
+- TypeScript
+- Vite
+- Framer Motion
+- Lucide Icons
+- Plain CSS
+
+No paid service or API key is required.
+
+## Deploying your own copy
+
+First, push the project to a GitHub repository that you own:
+
+```bash
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+git push -u origin main
+```
+
+Then connect that repository to your preferred host.
 
 ### Vercel
 
-1. Push this folder to a GitHub repository you own.
-2. Import the repository at Vercel.
-3. Choose the Vite preset.
-4. Build command: `npm run build`
-5. Output directory: `dist`
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
 
 ### Netlify
 
-1. Import your GitHub repository in Netlify.
-2. Build command: `npm run build`
-3. Publish directory: `dist`
+- Build command: `npm run build`
+- Publish directory: `dist`
 
 ### Cloudflare Pages
 
-1. Connect your GitHub repository in Cloudflare Pages.
-2. Framework preset: Vite
-3. Build command: `npm run build`
-4. Build output directory: `dist`
+- Framework preset: Vite
+- Build command: `npm run build`
+- Build output directory: `dist`
 
-No hosting account, service token, database, or OpenAI key is embedded in this project.
+## Making it yours
+
+A few good places to start:
+
+- Change the sample resume data in `src/App.tsx`
+- Adjust the color palette near the top of `src/App.tsx`
+- Refine the visual system in `src/index.css`
+- Replace `public/og.png` with your own social preview image
+- Update the title and description in `index.html`
+
+If you extend the project, keep the experience simple: editing should feel immediate, the preview should remain readable, and exporting should never be stressful.
+
+## Current limitations
+
+- Data is local to one browser and device
+- The writing helpers are built-in improvements, not calls to an external AI service
+- PDF export uses the browser’s print dialog
+- There is no authentication or cloud synchronization yet
+
+Those choices keep Folio private, fast, and easy to deploy yourself.
