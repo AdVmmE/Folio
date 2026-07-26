@@ -2,7 +2,7 @@
 
 Folio is a resume builder I wanted to feel more like a focused design studio than another generic dashboard. You edit your information on one side, watch the finished resume update on the other, and export it when everything feels right.
 
-![Folio resume builder preview](public/og.png)
+![Folio resume builder interface](public/folio-preview.png)
 
 ## What it can do
 
