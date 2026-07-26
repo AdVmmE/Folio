@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -51,7 +49,15 @@ function Field({ label, value, onChange, wide, type = "text" }: { label: string;
 }
 
 export default function Home() {
-  const [data, setData] = useState<ResumeData>(initialData);
+  const [data, setData] = useState<ResumeData>(() => {
+    const stored = localStorage.getItem("folio-resume");
+    if (!stored) return initialData;
+    try {
+      return JSON.parse(stored) as ResumeData;
+    } catch {
+      return initialData;
+    }
+  });
   const [active, setActive] = useState("personal");
   const [template, setTemplate] = useState(0);
   const [accent, setAccent] = useState(colors[0]);
@@ -64,11 +70,6 @@ export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem("folio-resume");
-    if (stored) try { setData(JSON.parse(stored)); } catch {}
-  }, []);
-  useEffect(() => {
-    setSaved(false);
     const timer = setTimeout(() => {
       localStorage.setItem("folio-resume", JSON.stringify(data));
       setSaved(true);
@@ -80,7 +81,10 @@ export default function Home() {
     const vals = [data.name, data.title, data.email, data.phone, data.summary, data.experience.length, data.education.length, data.skills.length];
     return Math.round(vals.filter(Boolean).length / vals.length * 100);
   }, [data]);
-  const patch = (key: keyof ResumeData, value: unknown) => setData(d => ({ ...d, [key]: value }));
+  const patch = (key: keyof ResumeData, value: unknown) => {
+    setSaved(false);
+    setData(d => ({ ...d, [key]: value }));
+  };
   const notify = (message: string) => { setToast(message); setTimeout(() => setToast(""), 2300); };
   const addExperience = () => patch("experience", [...data.experience, { id: Date.now(), role: "New Position", company: "Company", location: "Location", start: "2024", end: "Present", description: "Describe your impact and achievements here." }]);
   const updateExperience = (id: number, key: keyof Experience, value: string) => patch("experience", data.experience.map(x => x.id === id ? { ...x, [key]: value } : x));

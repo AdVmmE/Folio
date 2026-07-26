@@ -13,11 +13,6 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/.vinext/
-/out/
-
 # misc
 .DS_Store
 *.pem
@@ -31,12 +26,18 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
+# deployment platforms
 .vercel
+.netlify
 
 # typescript
 next-env.d.ts
 /dist/
-/.wrangler/
-/outputs/
-/work/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# local artifacts
+folio-site.tar.gz
+.dev-out.log
+.dev-err.log
