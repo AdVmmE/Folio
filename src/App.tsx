@@ -21,12 +21,12 @@ type ResumeData = {
 };
 
 const templates = [
-  { name: "Modern", color: "#ef5b3f" }, { name: "Professional", color: "#176b5b" },
+  { name: "Modern", color: "#b43a27" }, { name: "Professional", color: "#176b5b" },
   { name: "Minimal", color: "#1d2939" }, { name: "ATS Friendly", color: "#2563eb" },
   { name: "Engineer", color: "#0e7490" }, { name: "Creative", color: "#db2777" },
   { name: "Executive", color: "#854d0e" }, { name: "Elegant", color: "#7e22ce" },
 ];
-const colors = ["#ef5b3f", "#2457d6", "#087f6d", "#d8911f", "#b73d4c", "#16191f"];
+const colors = ["#b43a27", "#2457d6", "#087f6d", "#9b6108", "#a92d40", "#16191f"];
 const sections = [
   { id: "personal", label: "Personal Information", icon: CircleUserRound },
   { id: "experience", label: "Work Experience", icon: BriefcaseBusiness },
@@ -103,6 +103,20 @@ export default function Home() {
     }, 700);
     return () => clearTimeout(timer);
   }, [data]);
+  useEffect(() => {
+    const sectionName = active.startsWith("custom-")
+      ? "Custom Section"
+      : sections.find(section => section.id === active)?.label ?? "CV Builder";
+    document.title = active === "personal"
+      ? "Free AI CV Maker & ATS Resume Builder | CVxm"
+      : `${sectionName} Editor | CVxm Resume Builder`;
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      "content",
+      active === "personal"
+        ? "Create a professional, ATS-friendly CV online with CVxm, the free AI CV maker with live preview, templates, autosave, and PDF export."
+        : `Edit your ${sectionName.toLowerCase()} with CVxm's free online resume builder and see every change in a professional live preview.`,
+    );
+  }, [active]);
 
   const progress = useMemo(() => {
     const vals = [data.name, data.title, data.email, data.phone, data.summary, data.experience.length, data.education.length, data.skills.length, data.projects.length, data.languages.length];
@@ -190,7 +204,8 @@ export default function Home() {
   };
 
   return (
-    <main className={dark ? "app dark" : "app"} style={{ "--accent": accent } as React.CSSProperties}>
+    <div className={dark ? "app dark" : "app"} style={{ "--accent": accent } as React.CSSProperties}>
+      <a className="skip-link" href="#cv-builder">Skip to CV builder</a>
       <header className="topbar">
         <div className="brand"><div className="brandmark"><FileText size={18}/></div><span>CVxm</span></div>
         <div className="doc-title"><button aria-label="Back to personal information" onClick={() => setActive("personal")}><ArrowLeft size={17}/></button><span>{data.name} — Resume</span><span className="saved"><Check size={12}/>{saved ? "Saved" : "Saving"}</span></div>
@@ -206,11 +221,12 @@ export default function Home() {
 
       <div className="mobile-tabs"><button className={mobileTab === "edit" ? "active" : ""} onClick={() => setMobileTab("edit")}>Information</button><button className={mobileTab === "preview" ? "active" : ""} onClick={() => setMobileTab("preview")}>Preview</button></div>
 
-      <div className="workspace">
+      <main className="workspace" id="cv-builder">
+        <h1 className="sr-only">Free AI CV Maker and ATS Resume Builder</h1>
         <aside className={`sidebar ${mobileTab === "preview" ? "mobile-hidden" : ""}`}>
           <div className="completion"><div className="ring" style={{ "--p": `${progress * 3.6}deg` } as React.CSSProperties}><span>{progress}%</span></div><div><strong>Resume strength</strong><small>Looking great!</small></div></div>
           <div className="section-label">Resume sections</div>
-          <nav>{sections.map(({ id, label, icon: Icon }) => <button key={id} className={active === id ? "active" : ""} onClick={() => setActive(id)}><GripVertical className="grip" size={14}/><Icon size={17}/><span>{label}</span><Check className="check" size={14}/></button>)}
+          <nav aria-label="Resume editor sections">{sections.map(({ id, label, icon: Icon }) => <button key={id} className={active === id ? "active" : ""} onClick={() => setActive(id)} aria-current={active === id ? "step" : undefined}><GripVertical className="grip" size={14}/><Icon size={17}/><span>{label}</span><Check className="check" size={14}/></button>)}
             {data.customSections.map(section => <button key={section.id} className={active === `custom-${section.id}` ? "active" : ""} onClick={() => setActive(`custom-${section.id}`)}><GripVertical className="grip" size={14}/><FileText size={17}/><span>{section.title || "Custom Section"}</span><Check className="check" size={14}/></button>)}
           </nav>
           <button className="add-section" onClick={addCustomSection}><Plus size={16}/> Add custom section</button>
@@ -221,8 +237,8 @@ export default function Home() {
           <AnimatePresence mode="wait">
             <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .2 }}>
               {active === "personal" && <>
-                <div className="editor-heading"><div><span>Step 1 of 7</span><h1>Personal information</h1><p>Start with the essentials. This is how employers will contact you.</p></div><button className="ai-button" onClick={enhanceSummary}><WandSparkles size={16}/> Enhance with AI</button></div>
-                <div className="photo-row"><div className="photo">{data.photo ? <img src={data.photo} alt="Profile"/> : <CircleUserRound/>}</div><div><strong>Profile photo</strong><p>JPG or PNG · Max 5MB</p><button onClick={() => fileRef.current?.click()}><Upload size={14}/> Upload photo</button><input ref={fileRef} hidden type="file" accept="image/*" onChange={e => handlePhoto(e.target.files?.[0])}/></div></div>
+                <div className="editor-heading"><div><span>Step 1 of 7</span><h2>Personal information</h2><p>Start with the essentials. This is how employers will contact you.</p></div><button className="ai-button" onClick={enhanceSummary}><WandSparkles size={16}/> Enhance with AI</button></div>
+                <div className="photo-row"><div className="photo">{data.photo ? <img src={data.photo} alt={`${data.name} profile photo in the CV editor`} decoding="async"/> : <CircleUserRound aria-hidden="true"/>}</div><div><strong>Profile photo</strong><p>JPG or PNG · Max 5MB</p><button onClick={() => fileRef.current?.click()}><Upload size={14}/> Upload photo</button><input ref={fileRef} hidden type="file" accept="image/*" aria-label="Choose a profile photo" onChange={e => handlePhoto(e.target.files?.[0])}/></div></div>
                 <div className="form-grid">
                   <Field label="Full name" value={data.name} onChange={v => patch("name", v)}/>
                   <Field label="Job title" value={data.title} onChange={v => patch("title", v)}/>
@@ -234,32 +250,32 @@ export default function Home() {
                 </div>
               </>}
               {active === "experience" && <>
-                <div className="editor-heading"><div><span>Step 2 of 7</span><h1>Work experience</h1><p>Show your impact with clear, measurable achievements.</p></div><button className="ai-button" onClick={improveExperience}><WandSparkles size={16}/> Improve writing</button></div>
+                <div className="editor-heading"><div><span>Step 2 of 7</span><h2>Work experience</h2><p>Show your impact with clear, measurable achievements.</p></div><button className="ai-button" onClick={improveExperience}><WandSparkles size={16}/> Improve writing</button></div>
                 <div className="stack">{data.experience.map((x, index) => <div className="entry-card" key={x.id}><div className="entry-top"><div><span>{String(index + 1).padStart(2, "0")}</span><strong>{x.role}</strong><small>{x.company}</small></div><button onClick={() => patch("experience", data.experience.filter(e => e.id !== x.id))} aria-label="Delete experience"><Trash2 size={16}/></button></div><div className="form-grid"><Field label="Position" value={x.role} onChange={v => updateExperience(x.id, "role", v)}/><Field label="Company" value={x.company} onChange={v => updateExperience(x.id, "company", v)}/><Field label="Start date" value={x.start} onChange={v => updateExperience(x.id, "start", v)}/><Field label="End date" value={x.end} onChange={v => updateExperience(x.id, "end", v)}/><label className="field wide"><span>Description</span><textarea rows={4} value={x.description} onChange={e => updateExperience(x.id, "description", e.target.value)}/></label></div></div>)}</div>
                 <button className="outline-add" onClick={addExperience}><Plus size={16}/> Add experience</button>
               </>}
               {active === "education" && <>
-                <div className="editor-heading"><div><span>Step 3 of 7</span><h1>Education</h1><p>Add degrees, schools, and relevant study.</p></div></div>
+                <div className="editor-heading"><div><span>Step 3 of 7</span><h2>Education</h2><p>Add degrees, schools, and relevant study.</p></div></div>
                 {data.education.map(x => <div className="entry-card" key={x.id}><div className="form-grid"><Field label="Degree" value={x.degree} onChange={v => patch("education", data.education.map(e => e.id === x.id ? {...e, degree:v}:e))}/><Field label="School" value={x.school} onChange={v => patch("education", data.education.map(e => e.id === x.id ? {...e, school:v}:e))}/><Field label="Start year" value={x.start} onChange={v => patch("education", data.education.map(e => e.id === x.id ? {...e, start:v}:e))}/><Field label="End year" value={x.end} onChange={v => patch("education", data.education.map(e => e.id === x.id ? {...e, end:v}:e))}/></div></div>)}
                 <button className="outline-add" onClick={() => patch("education", [...data.education, {id:Date.now(), degree:"Degree", school:"School", start:"2020", end:"2024"}])}><Plus size={16}/> Add education</button>
               </>}
               {active === "skills" && <>
-                <div className="editor-heading"><div><span>Step 4 of 7</span><h1>Skills</h1><p>Highlight tools and strengths relevant to your next role.</p></div><button className="ai-button" onClick={suggestSkills}><Sparkles size={16}/> Suggest skills</button></div>
+                <div className="editor-heading"><div><span>Step 4 of 7</span><h2>Skills</h2><p>Highlight tools and strengths relevant to your next role.</p></div><button className="ai-button" onClick={suggestSkills}><Sparkles size={16}/> Suggest skills</button></div>
                 <div className="skill-editor">{data.skills.map(s => <span key={s}>{s}<button onClick={() => patch("skills", data.skills.filter(x => x !== s))}><X size={13}/></button></span>)}</div>
                 <div className="skill-input"><input placeholder="Add a skill…" value={skillDraft} onChange={e => setSkillDraft(e.target.value)} onKeyDown={e => { if(e.key === "Enter" && skillDraft.trim()){patch("skills",[...data.skills, skillDraft.trim()]); setSkillDraft("");}}}/><button onClick={() => { if(skillDraft.trim()){patch("skills",[...data.skills, skillDraft.trim()]); setSkillDraft("");}}}><Plus size={17}/> Add</button></div>
               </>}
               {active === "projects" && <>
-                <div className="editor-heading"><div><span>Step 5 of 7</span><h1>Projects</h1><p>Showcase work that demonstrates your skills and impact.</p></div></div>
+                <div className="editor-heading"><div><span>Step 5 of 7</span><h2>Projects</h2><p>Showcase work that demonstrates your skills and impact.</p></div></div>
                 {data.projects.map((project, index) => <div className="entry-card" key={project.id}><div className="entry-top"><div><span>{String(index + 1).padStart(2, "0")}</span><strong>{project.name}</strong><small>{project.technologies}</small></div><button onClick={() => patch("projects", data.projects.filter(x => x.id !== project.id))} aria-label="Delete project"><Trash2 size={16}/></button></div><div className="form-grid"><Field label="Project name" value={project.name} onChange={v => patch("projects", data.projects.map(x => x.id === project.id ? {...x, name:v}:x))}/><Field label="Technologies" value={project.technologies} onChange={v => patch("projects", data.projects.map(x => x.id === project.id ? {...x, technologies:v}:x))}/><Field label="Project link" value={project.link} onChange={v => patch("projects", data.projects.map(x => x.id === project.id ? {...x, link:v}:x))}/><Field label="Start date" value={project.start} onChange={v => patch("projects", data.projects.map(x => x.id === project.id ? {...x, start:v}:x))}/><Field label="End date" value={project.end} onChange={v => patch("projects", data.projects.map(x => x.id === project.id ? {...x, end:v}:x))}/><label className="field wide"><span>Description</span><textarea rows={4} value={project.description} onChange={e => patch("projects", data.projects.map(x => x.id === project.id ? {...x, description:e.target.value}:x))}/></label></div></div>)}
                 <button className="outline-add" onClick={() => patch("projects", [...data.projects, {id:Date.now(), name:"New Project", description:"Describe the problem, your solution, and the result.", technologies:"React, TypeScript", link:"", start:"2024", end:"Present"}])}><Plus size={16}/> Add project</button>
               </>}
               {active === "certifications" && <>
-                <div className="editor-heading"><div><span>Step 6 of 7</span><h1>Certifications</h1><p>Add credentials that strengthen your professional profile.</p></div></div>
+                <div className="editor-heading"><div><span>Step 6 of 7</span><h2>Certifications</h2><p>Add credentials that strengthen your professional profile.</p></div></div>
                 {data.certifications.map((cert, index) => <div className="entry-card" key={cert.id}><div className="entry-top"><div><span>{String(index + 1).padStart(2, "0")}</span><strong>{cert.name}</strong><small>{cert.issuer}</small></div><button onClick={() => patch("certifications", data.certifications.filter(x => x.id !== cert.id))} aria-label="Delete certification"><Trash2 size={16}/></button></div><div className="form-grid"><Field label="Certification name" value={cert.name} onChange={v => patch("certifications", data.certifications.map(x => x.id === cert.id ? {...x, name:v}:x))}/><Field label="Issuing organization" value={cert.issuer} onChange={v => patch("certifications", data.certifications.map(x => x.id === cert.id ? {...x, issuer:v}:x))}/><Field label="Issue date" value={cert.date} onChange={v => patch("certifications", data.certifications.map(x => x.id === cert.id ? {...x, date:v}:x))}/><Field label="Credential ID or URL" value={cert.credential} onChange={v => patch("certifications", data.certifications.map(x => x.id === cert.id ? {...x, credential:v}:x))}/></div></div>)}
                 <button className="outline-add" onClick={() => patch("certifications", [...data.certifications, {id:Date.now(), name:"New Certification", issuer:"Issuing organization", date:"2024", credential:""}])}><Plus size={16}/> Add certification</button>
               </>}
               {active === "languages" && <>
-                <div className="editor-heading"><div><span>Step 7 of 7</span><h1>Languages</h1><p>Add the languages you speak and your proficiency level.</p></div></div>
+                <div className="editor-heading"><div><span>Step 7 of 7</span><h2>Languages</h2><p>Add the languages you speak and your proficiency level.</p></div></div>
                 {data.languages.map((language, index) => <div className="entry-card" key={language.id}><div className="entry-top"><div><span>{String(index + 1).padStart(2, "0")}</span><strong>{language.name}</strong><small>{language.proficiency}</small></div><button onClick={() => patch("languages", data.languages.filter(x => x.id !== language.id))} aria-label="Delete language"><Trash2 size={16}/></button></div><div className="form-grid"><Field label="Language" value={language.name} onChange={v => patch("languages", data.languages.map(x => x.id === language.id ? {...x, name:v}:x))}/><label className="field"><span>Proficiency</span><select value={language.proficiency} onChange={e => patch("languages", data.languages.map(x => x.id === language.id ? {...x, proficiency:e.target.value}:x))}>{["Beginner","Intermediate","Advanced","Fluent","Native"].map(level => <option key={level}>{level}</option>)}</select></label></div></div>)}
                 <button className="outline-add" onClick={() => patch("languages", [...data.languages, {id:Date.now(), name:"New Language", proficiency:"Intermediate"}])}><Plus size={16}/> Add language</button>
               </>}
@@ -267,7 +283,7 @@ export default function Home() {
                 const id = Number(active.replace("custom-", ""));
                 const custom = data.customSections.find(x => x.id === id);
                 if (!custom) return null;
-                return <><div className="editor-heading"><div><span>Custom section</span><h1>{custom.title || "Custom Section"}</h1><p>Create a section tailored to your experience.</p></div><button className="ai-button danger" onClick={() => { patch("customSections", data.customSections.filter(x => x.id !== id)); setActive("personal"); }}><Trash2 size={15}/> Remove section</button></div><div className="entry-card"><div className="form-grid"><Field wide label="Section title" value={custom.title} onChange={v => patch("customSections", data.customSections.map(x => x.id === id ? {...x, title:v}:x))}/><label className="field wide"><span>Content</span><textarea rows={9} value={custom.description} onChange={e => patch("customSections", data.customSections.map(x => x.id === id ? {...x, description:e.target.value}:x))}/></label></div></div></>;
+                return <><div className="editor-heading"><div><span>Custom section</span><h2>{custom.title || "Custom Section"}</h2><p>Create a section tailored to your experience.</p></div><button className="ai-button danger" onClick={() => { patch("customSections", data.customSections.filter(x => x.id !== id)); setActive("personal"); }}><Trash2 size={15}/> Remove section</button></div><div className="entry-card"><div className="form-grid"><Field wide label="Section title" value={custom.title} onChange={v => patch("customSections", data.customSections.map(x => x.id === id ? {...x, title:v}:x))}/><label className="field wide"><span>Content</span><textarea rows={9} value={custom.description} onChange={e => patch("customSections", data.customSections.map(x => x.id === id ? {...x, description:e.target.value}:x))}/></label></div></div></>;
               })()}
             </motion.div>
           </AnimatePresence>
@@ -278,7 +294,7 @@ export default function Home() {
           <div className="paper-wrap">
             <article className={`resume-paper template-${template} ${pageSize === "Letter" ? "page-letter" : ""}`} id="resume">
               <header className="resume-header">
-                {data.photo ? <img className="resume-photo" src={data.photo} alt="Profile"/> : <div className="initials">{data.name.split(" ").map(n => n[0]).join("").slice(0,2)}</div>}
+                {data.photo ? <img className="resume-photo" src={data.photo} alt={`${data.name} professional CV profile photo`} decoding="async"/> : <div className="initials" aria-label={`${data.name} initials`}>{data.name.split(" ").map(n => n[0]).join("").slice(0,2)}</div>}
                 <div><h2>{data.name}</h2><h3>{data.title}</h3><div className="contact"><span>{data.email}</span><i/> <span>{data.phone}</span><i/> <span>{data.location}</span></div><div className="contact"><LinkIcon size={10}/><span>{data.website}</span></div></div>
               </header>
               <div className="resume-body">
@@ -295,10 +311,10 @@ export default function Home() {
           </div>
           <div className="preview-footer"><span><Check size={13}/> All changes saved</span><span>1 / 1</span><span>100% <ChevronDown size={12}/></span></div>
         </section>
-      </div>
+      </main>
 
       <AnimatePresence>{showTemplates && <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setShowTemplates(false)}><motion.div className="template-modal" initial={{opacity:0, y:20, scale:.98}} animate={{opacity:1,y:0,scale:1}} onClick={e => e.stopPropagation()}><div className="modal-head"><div><span>DESIGN STUDIO</span><h2>Choose your style</h2><p>Every template is ATS-friendly and ready to export.</p></div><button onClick={() => setShowTemplates(false)}><X/></button></div><div className="template-grid">{templates.map((t,i) => <button key={t.name} className={template === i ? "selected" : ""} onClick={() => {setTemplate(i); setAccent(t.color);}}><div className="template-thumb" style={{"--tc":t.color} as React.CSSProperties}><b/><i/><i/><i/></div><span>{t.name}</span>{template === i && <Check size={15}/>}</button>)}</div><div className="color-row"><strong>Accent color</strong>{colors.map(c => <button key={c} aria-label={`Choose ${c}`} className={accent===c?"selected":""} style={{background:c}} onClick={() => setAccent(c)}/>)}</div><button className="primary apply" onClick={() => setShowTemplates(false)}>Apply design</button></motion.div></motion.div>}</AnimatePresence>
       <AnimatePresence>{toast && <motion.div className="toast" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:10}}><Sparkles size={16}/>{toast}</motion.div>}</AnimatePresence>
-    </main>
+    </div>
   );
 }

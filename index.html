@@ -2,18 +2,339 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <style>#root{min-height:100vh}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7058f5" />
-    <meta name="description" content="Build an exceptional, ATS-ready resume with live preview and beautiful templates." />
-    <meta property="og:title" content="CVxm — Resume Builder" />
-    <meta property="og:description" content="Build a resume that gets noticed." />
-    <meta property="og:image" content="/og.png" />
+    <meta name="theme-color" content="#171b22" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content="CVxm" />
+    <meta name="apple-mobile-web-app-title" content="CVxm" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content="AdVmmE" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="description"
+      content="Create a professional, ATS-friendly CV online with CVxm, the free AI CV maker with live preview, resume templates, autosave, and PDF export."
+    />
+    <link rel="canonical" href="https://cv.advxm.space/" />
+    <link rel="alternate" hreflang="en" href="https://cv.advxm.space/" />
+    <link rel="alternate" hreflang="x-default" href="https://cv.advxm.space/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CVxm" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://cv.advxm.space/" />
+    <meta property="og:title" content="Free AI CV Maker & ATS Resume Builder | CVxm" />
+    <meta
+      property="og:description"
+      content="Build a professional CV with live preview, ATS-friendly templates, smart writing tools, and free PDF export."
+    />
+    <meta property="og:image" content="https://cv.advxm.space/og.png" />
+    <meta property="og:image:secure_url" content="https://cv.advxm.space/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CVxm AI CV maker showing an editor and professional resume preview" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" />
-    <title>CVxm — Resume Builder</title>
+    <meta name="twitter:title" content="Free AI CV Maker & ATS Resume Builder | CVxm" />
+    <meta
+      name="twitter:description"
+      content="Create an ATS-friendly CV online with professional templates, live preview, and PDF export."
+    />
+    <meta name="twitter:image" content="https://cv.advxm.space/og.png" />
+    <meta name="twitter:image:alt" content="CVxm AI CV maker interface and resume preview" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>Free AI CV Maker & ATS Resume Builder | CVxm</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cv.advxm.space/#organization",
+            "name": "CVxm",
+            "url": "https://cv.advxm.space/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://cv.advxm.space/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cv.advxm.space/#website",
+            "url": "https://cv.advxm.space/",
+            "name": "CVxm",
+            "description": "A free online AI CV maker and ATS resume builder.",
+            "publisher": { "@id": "https://cv.advxm.space/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://cv.advxm.space/#webapp",
+            "name": "CVxm AI CV Maker",
+            "url": "https://cv.advxm.space/",
+            "description": "Create, customize, preview, save, and export a professional CV online.",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Resume Builder",
+            "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Live resume preview",
+              "ATS-friendly resume templates",
+              "AI-assisted writing tools",
+              "A4 and Letter layouts",
+              "PDF export",
+              "Local autosave",
+              "Resume JSON import and export"
+            ],
+            "publisher": { "@id": "https://cv.advxm.space/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cv.advxm.space/#software",
+            "name": "CVxm Resume Builder",
+            "url": "https://cv.advxm.space/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://cv.advxm.space/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://cv.advxm.space/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI CV Maker",
+                "item": "https://cv.advxm.space/#cv-builder"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cv.advxm.space/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is CVxm a free CV maker?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. CVxm lets you create, edit, preview, save, and export a professional CV without a subscription or payment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I create an ATS-friendly resume with CVxm?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CVxm provides clean resume layouts, clear section headings, readable typography, and structured content that are designed to work well with applicant tracking systems."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download my resume as a PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Use Export PDF to open the browser print dialog, then save the finished resume as a PDF in A4 or Letter format."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does CVxm store my personal information?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CVxm saves resume progress locally in your browser. The current version does not require an account or send resume content to a CVxm database."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use CVxm on a phone or tablet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The editor and resume preview adapt to desktop, tablet, and mobile screens."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+
+    <section class="seo-home" id="about-cvxm" aria-labelledby="seo-title">
+      <div class="seo-shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">AI CV Maker</li>
+          </ol>
+        </nav>
+
+        <header class="seo-hero">
+          <p class="seo-kicker">Free online resume builder</p>
+          <h2 id="seo-title">Create a professional CV with a focused AI CV maker</h2>
+          <p class="seo-lead">
+            CVxm is a free online CV maker for people who want a polished, readable resume without fighting a complicated design tool. Add your experience, education, projects, skills, certifications, and languages while the live preview turns your information into a professional document. When it is ready, export your resume as a PDF and use it for your next application.
+          </p>
+          <a class="seo-cta" href="#cv-builder">Build your CV now</a>
+        </header>
+
+        <nav class="seo-links" aria-label="On this page">
+          <a href="#why-cvxm">Why CVxm</a>
+          <a href="#ats-resume">ATS-friendly resumes</a>
+          <a href="#professional-templates">Professional templates</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <article class="seo-copy">
+          <section id="why-cvxm">
+            <h2>A CV maker designed around the way people actually write</h2>
+            <p>
+              Writing a strong CV is easier when content and presentation stay connected. CVxm keeps the editor and finished resume side by side, so every change is visible immediately. You do not have to switch between forms, previews, or separate design screens. Update a job title, strengthen an achievement, add a project, or reorder your information and the resume preview responds as you work.
+            </p>
+            <p>
+              This focused workflow is useful whether you are creating your first CV, updating an experienced professional resume, or preparing a tailored application for a specific vacancy. The builder includes the sections employers expect while still giving you room to add custom information that matters in your field. Your progress is saved locally in the browser, helping you continue without creating an account.
+            </p>
+            <p>
+              CVxm also includes practical writing helpers. The summary enhancer can turn a basic introduction into a clearer professional profile, the experience helper provides stronger action-oriented language, and skill suggestions help surface abilities that may be relevant to your resume. These tools support your writing rather than replacing your judgment. You remain in control of every sentence.
+            </p>
+          </section>
+
+          <section id="ats-resume">
+            <h2>Build an ATS-friendly resume with clear structure</h2>
+            <p>
+              Many employers use an applicant tracking system, often called an ATS, to organize applications and identify relevant experience. No resume builder can guarantee that a candidate will pass every system, but good structure makes a meaningful difference. CVxm uses recognizable headings, readable typography, sensible content order, and clean layouts that help both recruiters and software understand the document.
+            </p>
+            <p>
+              The editor encourages you to separate work experience, education, skills, projects, certifications, and languages instead of hiding important details inside decorative graphics. This makes your professional history easier to scan. For the best result, use wording from the job description naturally, write complete role and company names, include dates consistently, and describe measurable outcomes wherever possible.
+            </p>
+            <h3>Practical tips for a stronger ATS resume</h3>
+            <ul>
+              <li>Use a clear job title that matches the type of role you are targeting.</li>
+              <li>Write achievement-focused experience descriptions with specific results.</li>
+              <li>Include relevant technical skills, tools, languages, and certifications.</li>
+              <li>Avoid filling the document with unrelated keywords or repeated phrases.</li>
+              <li>Review the exported PDF to confirm that text remains selectable and readable.</li>
+            </ul>
+          </section>
+
+          <section id="professional-templates">
+            <h2>Professional resume templates without design clutter</h2>
+            <p>
+              A resume template should support your information, not compete with it. CVxm includes multiple professional resume styles for different kinds of applications, from minimal and ATS-oriented layouts to creative, engineering, executive, and elegant presentations. You can change a template or accent color without re-entering your content, making it easy to compare options before exporting.
+            </p>
+            <p>
+              Each template keeps the core document hierarchy familiar: your identity and contact details are easy to find, major sections are clearly labeled, and dates remain aligned with the experience they describe. A4 and US Letter options help you prepare a resume for different regions. The live preview also makes page length visible, so you can shorten repetitive content before downloading the final resume PDF.
+            </p>
+            <p>
+              The best template depends on your goal. A software engineer may prefer a restrained layout that gives skills and projects more space. A product designer may want a stronger visual identity while keeping the copy readable. An executive resume usually benefits from confident typography and more room for leadership outcomes. CVxm lets you test these directions without turning resume creation into a graphic-design project.
+            </p>
+          </section>
+
+          <section id="how-it-works">
+            <h2>How to create and download your CV online</h2>
+            <ol>
+              <li>
+                <h3>Enter your personal and professional information</h3>
+                <p>Start with your name, target job title, contact details, portfolio, and professional summary. Then add your experience and education in reverse chronological order.</p>
+              </li>
+              <li>
+                <h3>Add evidence of your skills</h3>
+                <p>Use projects, certifications, languages, and custom sections to support the claims in your summary. Describe what you built, how you contributed, and what changed because of your work.</p>
+              </li>
+              <li>
+                <h3>Choose a professional CV template</h3>
+                <p>Open the template studio, compare the available layouts, select an accent color, and check the live preview at full size.</p>
+              </li>
+              <li>
+                <h3>Review and export the resume PDF</h3>
+                <p>Proofread names, dates, links, and punctuation. Choose A4 or Letter, select Export PDF, and save the document through your browser’s print dialog.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section id="privacy">
+            <h2>A free CV generator that keeps your work on your device</h2>
+            <p>
+              Resume content is personal. CVxm currently stores your progress in local browser storage instead of requiring an account or sending the document to a hosted resume database. This keeps the experience fast and gives you a straightforward way to work privately on one device. Use the JSON export option to create a backup, move a resume to another browser, or preserve a version before making major changes.
+            </p>
+            <p>
+              Because browser storage can be removed when browsing data is cleared, keep a JSON backup and a finished PDF somewhere safe. The import option restores supported CVxm resume data, while undo and redo help with everyday editing. Together, these features provide a simple version of resume management without adding sign-up friction.
+            </p>
+          </section>
+        </article>
+
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+          <p class="seo-kicker">Common questions</p>
+          <h2 id="faq-title">AI CV maker and resume builder FAQ</h2>
+          <div class="faq-grid">
+            <details>
+              <summary>Is CVxm a free CV maker?</summary>
+              <p>Yes. CVxm lets you create, edit, preview, save, and export a professional CV without a subscription or payment.</p>
+            </details>
+            <details>
+              <summary>Can I create an ATS-friendly resume with CVxm?</summary>
+              <p>CVxm uses clean layouts, clear section headings, readable typography, and structured content designed to work well with applicant tracking systems.</p>
+            </details>
+            <details>
+              <summary>Can I download my resume as a PDF?</summary>
+              <p>Yes. Select Export PDF, then use the browser print dialog to save the finished resume in A4 or Letter format.</p>
+            </details>
+            <details>
+              <summary>Does CVxm store my personal information?</summary>
+              <p>Resume progress is saved locally in your browser. The current version does not require an account or send your resume to a CVxm database.</p>
+            </details>
+            <details>
+              <summary>Can I use CVxm on a phone or tablet?</summary>
+              <p>Yes. The editor and live resume preview adapt to desktop, tablet, and mobile screens.</p>
+            </details>
+          </div>
+        </section>
+
+        <footer class="seo-footer">
+          <a href="#cv-builder">AI CV Maker</a>
+          <a href="#professional-templates">Professional Resume Templates</a>
+          <a href="#ats-resume">ATS Resume Guide</a>
+          <a href="#faq">Resume Builder FAQ</a>
+          <p>© 2026 CVxm. Create a professional resume online.</p>
+        </footer>
+      </div>
+    </section>
+
+    <noscript>
+      <p>CVxm requires JavaScript to run the interactive CV builder. Enable JavaScript to create and export your resume.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
